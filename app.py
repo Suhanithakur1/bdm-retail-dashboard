@@ -3,8 +3,9 @@
 An interactive view of the capstone analysis: revenue concentration (Pareto,
 Lorenz, Gini), inventory (EOQ), delivery pricing and a Holt forecast.
 
-This build ships with a synthetic sample dataset instead of the real capstone
-workbook, so the dashboard runs and demos without the retailer's figures.
+This build ships with a synthetic sample dataset (data/sample_sales_data.csv)
+instead of the real capstone workbook, so the dashboard runs and demos without
+the retailer's figures.
 
 Run it with:  streamlit run app.py
 """
@@ -17,7 +18,7 @@ import plotly.express as px
 import plotly.graph_objects as go
 import streamlit as st
 
-DATA_PATH = Path(__file__).parent / "data" / "sample_sales_data.xlsx"
+DATA_PATH = Path(__file__).parent / "data" / "sample_sales_data.csv"
 
 NAVY = "#1B2A4A"
 GOLD = "#C79A3D"
@@ -47,7 +48,7 @@ FREE_DELIVERY_KM = 40
 
 @st.cache_data(show_spinner=False)
 def load_data() -> pd.DataFrame:
-    df = pd.read_excel(DATA_PATH, sheet_name="Cleaned_Sales_Data")
+    df = pd.read_csv(DATA_PATH)
     df["Date"] = pd.to_datetime(df["Date"])
     df["Month"] = df["Date"].dt.month
     df["DayOfWeek"] = df["Date"].dt.day_name()
@@ -435,4 +436,4 @@ with tab_loyal:
     st.caption(
         "The offer only pays for itself above roughly a 30% blended gross margin, and that margin is "
         "unverified. That is the caveat the capstone report ends on."
-      )
+        )
