@@ -39,7 +39,7 @@ The data sits in `data/sample_sales_data.csv`: 1,609 rows, one per line item, wi
 
 The shipped dataset is synthetic, so treat every figure on the page as a demonstration of the analysis rather than a finding about a business. On the sample the top 5 products are 71% of revenue with a Gini of 0.63, close to the shape of the real catalogue, and the forecast and loyalty model are illustrative either way. The report flags that supplier costs need validating before any margin-sensitive pricing change.
 
-## If someone asks about it
+
 
 - **What the dashboard is for:** the capstone analysis was notebook-only, so the same questions kept meaning a re-run. This puts the same analysis behind filters.
 - **Why the data is a sample:** the real workbook is the retailer's 2025 sales, shared with me for coursework, so it is not mine to publish. The sample keeps the same columns and shape so the code path is the real one.
